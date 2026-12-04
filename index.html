@@ -2,10 +2,65 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>POO Interfaces Pagos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencia - Sistema de Pagos con Interfaces en POO</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-  <h1>Proyecto POO Interfaces de Pagos</h1>
-  <p>Evidencia publicada en GitHub Pages.</p>
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1">POO Interfaces y Contratos — Sistema de Pagos</span>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h1 class="h3 card-title">Diseño con Interfaces y Clases Concretas</h1>
+        <p class="card-text">
+          El proyecto implementa un contrato común mediante la interfaz <code>MetodoPago</code> para procesar cobros con reglas distintas según la modalidad seleccionada: <code>PagoTarjeta</code> (+5% de recargo), <code>PagoTransferencia</code> (0% de ajuste) y <code>PagoEfectivo</code> (-3% de descuento). La aplicación se ejecuta en entorno local con PHP y MySQL mediante <code>PDO</code> y consultas preparadas, registrando cada operación en la tabla <code>pagos</code> de la base de datos <code>poo_pagos</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h4 card-title">Arquitectura de Archivos del Proyecto</h2>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><code>index.php</code> — Formulario con Bootstrap 5 y consulta del historial en MySQL.</li>
+          <li class="list-group-item"><code>procesar.php</code> — Controlador que instancia la clase según el contrato, calcula el ajuste y guarda con <code>INSERT</code>.</li>
+          <li class="list-group-item"><code>database.sql</code> — Script de creación de la base de datos <code>poo_pagos</code> y la tabla <code>pagos</code>.</li>
+          <li class="list-group-item"><code>src/MetodoPago.php</code> — Contrato / interfaz común.</li>
+          <li class="list-group-item"><code>src/Conexion.php</code> — Conexión a MySQL mediante <code>PDO</code>.</li>
+          <li class="list-group-item"><code>src/PagoTarjeta.php</code> — Implementación con +5% de recargo.</li>
+          <li class="list-group-item"><code>src/PagoTransferencia.php</code> — Implementación con 0% de ajuste.</li>
+          <li class="list-group-item"><code>src/PagoEfectivo.php</code> — Implementación con -3% de descuento.</li>
+          <li class="list-group-item"><code>docs/index.html</code> — Evidencia estática publicada en GitHub Pages.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h4 card-title">Capturas de Prueba Local (PHP + MySQL)</h2>
+        <div class="row g-4 mt-1">
+          <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+              <h3 class="h6">1. Formulario e historial en ejecución local</h3>
+              <p class="small text-muted">Reemplaza <code>captura_formulario.png</code> por el nombre de tu imagen subida.</p>
+              <img src="captura_formulario.png" alt="Captura del formulario de pagos en local" class="img-fluid rounded border">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+              <h3 class="h6">2. Registros guardados en MySQL (tabla <code>pagos</code>)</h3>
+              <p class="small text-muted">Reemplaza <code>captura_mysql.png</code> por el nombre de tu imagen subida.</p>
+              <img src="captura_mysql.png" alt="Captura de registros en MySQL" class="img-fluid rounded border">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
